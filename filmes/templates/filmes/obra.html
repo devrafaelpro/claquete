@@ -1,0 +1,55 @@
+{% extends "filmes/base.html" %}
+{% block titulo %}{{ filme.titulo }}{% endblock %}
+{% block corpo %}
+<a href="/" class="voltar">← Catálogo</a>
+<section class="obra" data-id="{{ filme.pk }}">
+{% if filme.capa %}<img src="{{ filme.capa.url }}" alt="Capa de {{ filme.titulo }}">{% endif %}
+<div>
+<strong>{{ item.tipo|default:"Filme"|upper }} &nbsp; • &nbsp; {{ filme.ano }}</strong>
+<h1>{{ filme.titulo }}</h1>
+<small>{{ filme.genero }}</small>
+<p>{{ filme.sinopse }}</p>
+{% if item.imdb %}<a href="{{ item.imdb }}" target="_blank" rel="noopener">Sinopse adaptada do IMDb ↗</a>{% endif %}
+<div class="resumo">
+<span>★ {% if resumo.total %}{{ resumo.media|floatformat:1 }} / 5{% else %}Sem notas{% endif %}</span>
+<small>{{ resumo.total }} voto{{ resumo.total|pluralize }}</small>
+<a href="#forum">Fórum ({{ quantidade }}) ↓</a>
+</div>
+{% if user.is_authenticated %}
+<form id="nota" method="post" data-url="/movies/{{ filme.pk }}/ratings/">
+<fieldset><legend>Sua nota</legend>
+{% for n in "12345" %}<label><input type="radio" name="nota" value="{{ n }}" required {% if minha_nota|stringformat:"s" == n %}checked{% endif %}><span>{{ n }} ★</span></label>{% endfor %}
+</fieldset>
+<button class="vermelho">{% if minha_nota %}Atualizar nota{% else %}Avaliar{% endif %}</button>
+<output role="status"></output>
+</form>
+{% else %}<button class="vermelho" data-abrir="login">Entrar para avaliar</button>{% endif %}
+</div>
+</section>
+<section id="forum">
+<div class="linha"><h2>Fórum de debate</h2><a href="#forum" id="atualizar">Atualizar ↻</a></div>
+<p>Converse sobre {{ filme.titulo }}. Avise se houver spoilers.</p>
+{% if user.is_authenticated %}
+<form class="mensagem" method="post" data-url="/movies/{{ filme.pk }}/comments/">
+<textarea name="texto" maxlength="2000" required aria-label="Nova conversa" placeholder="O que você achou?"></textarea>
+<button class="vermelho">Publicar comentário</button><output role="status"></output>
+</form>
+{% else %}<button data-abrir="login">Entre para participar da conversa →</button>{% endif %}
+{% for c in conversas %}
+<article id="c{{ c.pk }}">
+{% include "filmes/mensagem.html" with mensagem=c %}
+{% for r in c.respostas.all %}
+<div class="resposta" id="c{{ r.pk }}">{% include "filmes/mensagem.html" with mensagem=r %}</div>
+{% endfor %}
+{% if user.is_authenticated %}
+<details><summary>Responder</summary>
+<form class="mensagem" method="post" data-url="/movies/{{ filme.pk }}/comments/">
+<input type="hidden" name="resposta_a" value="{{ c.pk }}">
+<textarea name="texto" maxlength="2000" required aria-label="Responder a {{ c.usuario.first_name }}" placeholder="Escreva uma resposta"></textarea>
+<button class="vermelho">Enviar resposta</button><output role="status"></output>
+</form></details>
+{% endif %}
+</article>
+{% empty %}<p>Ninguém comentou ainda. Comece a conversa!</p>{% endfor %}
+</section>
+{% endblock %}

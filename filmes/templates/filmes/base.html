@@ -1,0 +1,61 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claquete • {% block titulo %}Catálogo{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'filmes/site.css' %}">
+<script defer src="{% static 'filmes/site.js' %}"></script>
+</head>
+<body>
+<header><div class="area">
+<a class="logo" href="/"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M2 14h32v16q0 3-3 3H5q-3 0-3-3zM1 6l31-6 1 7-31 6z"/><path stroke="#111" stroke-width="3" d="M8 4l6 7m4-9 6 7M13 14l-5 7m16-7-5 7"/><path fill="#fff" d="M15 22l8 4-8 4z"/></svg>Claquete</a>
+<form action="/" class="pesquisa"><input name="q" value="{{ request.GET.q }}" id="busca" type="search" aria-label="Pesquisar títulos" placeholder="Pesquisar títulos..."></form>
+{% if user.is_authenticated %}<form action="/auth/logout/" method="post">{% csrf_token %}<button type="button" data-abrir="conta">Minha conta</button> · <button>Sair</button></form>
+{% else %}<button data-abrir="login">Entrar ↗</button>{% endif %}
+</div></header>
+<main class="area">{% block corpo %}{% endblock %}</main>
+<dialog id="login">
+<button class="fechar" aria-label="Fechar">×</button>
+<h2>Entrar</h2>
+<form method="post" data-url="/auth/login/">{% csrf_token %}
+<label>E-mail<input autocomplete="email" name="email" type="email" required></label>
+<label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
+<button class="vermelho">Entrar</button></form>
+<button data-abrir="cadastro">Criar conta</button><output role="status"></output>
+</dialog>
+<dialog id="cadastro">
+<button class="fechar" aria-label="Fechar">×</button>
+<h2>Criar conta</h2>
+<form method="post" data-url="/auth/register/">
+<label>Nome público<input name="nome" maxlength="150" required></label>
+<label>E-mail<input autocomplete="email" name="email" type="email" required></label>
+<label>Senha<input name="senha" type="password" autocomplete="new-password" minlength="8" maxlength="256" required></label>
+<small>Use pelo menos 8 caracteres. Evite senhas comuns, só números ou dados pessoais.</small>
+<label>Confirme a senha<input name="confirmar" type="password" autocomplete="new-password" required></label>
+<label>Gênero preferido (opcional)<input name="genero_preferido" maxlength="100"></label>
+<button class="vermelho">Cadastrar</button></form><output role="status"></output>
+</dialog>
+{% if user.is_authenticated %}
+<dialog id="conta">
+<button class="fechar" aria-label="Fechar">×</button>
+<h2>Minha conta</h2>
+<small>Nome público</small><p>{{ user.first_name }}</p>
+<small>E-mail privado</small><p>{{ user.email }}</p>
+<small>Gênero preferido</small><p>{{ user.perfil.genero_preferido|default:"Não informado" }}</p>
+<form action="/auth/logout/" method="post">{% csrf_token %}<button>Sair da conta</button></form>
+</dialog>
+<dialog id="novo">
+<button class="fechar" aria-label="Fechar">×</button>
+<h2>Cadastrar filme</h2>
+<form method="post" data-url="/movies/">
+<input name="titulo" placeholder="Título" required>
+<input name="ano" type="number" placeholder="Ano" min="1888" max="2100" required>
+<input name="genero" placeholder="Gênero" required>
+<textarea name="sinopse" placeholder="Sinopse" required></textarea>
+<label>Capa opcional · JPG, PNG ou WebP até 5 MB<input name="capa" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<button class="vermelho">Salvar filme</button></form><output role="status"></output>
+</dialog>
+{% endif %}
+</body></html>
