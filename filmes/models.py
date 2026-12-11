@@ -53,10 +53,13 @@ class Comentario(models.Model):
         related_name="comentarios",
     )
 
+    resposta_a = models.ForeignKey(
+        "self", null=True, blank=True, related_name="respostas", on_delete=models.CASCADE
+    )
     texto = models.TextField()
 
     criado_em = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return self.titulo
+        return self.texto[:60]
     

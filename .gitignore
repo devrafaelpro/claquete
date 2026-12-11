@@ -3,3 +3,11 @@ __pycache__/
 *.pyc
 db.sqlite3
 /media/
+.chave-local
+.env
+demo.sqlite3
+/media_demo/
+*.sqlite3-*
+
+.catalogo-instalado
+.venv/

@@ -1,23 +1,39 @@
-from django.shortcuts import render
-from django.http import JsonResponse
-from .models import Filme
-
 import json
-
-from django.core.exceptions import ValidationError
-from django.views.decorators.http import require_http_methods
+from functools import wraps
 
 from django.contrib.auth import authenticate, get_user_model, login
 from django.contrib.auth.password_validation import validate_password
+from django.core.cache import cache
+from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
-
-from .forms import CadastroForm
-from .models import Perfil
-
 from django.db.models import Avg, Count
-from .models import Avaliacao
+from django.http import JsonResponse
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_http_methods
 
 from .forms import CadastroForm, FilmeForm
+from .models import Avaliacao, Filme, Perfil
+
+
+def limitar(maximo, segundos):
+    # Limite local por endereço e rota. O cache é compartilhado entre threads.
+    def decorar(view):
+        @wraps(view)
+        def executar(request, *args, **kwargs):
+            if request.method != "POST":
+                return view(request, *args, **kwargs)
+            chave = f"{view.__name__}:{request.META.get('REMOTE_ADDR')}"
+            cache.add(chave, 0, segundos)
+            try:
+                total = cache.incr(chave)
+            except ValueError:
+                cache.add(chave, 1, segundos)
+                total = 1
+            if total > maximo:
+                return JsonResponse({"erro": "Muitas tentativas. Aguarde um pouco."}, status=429)
+            return view(request, *args, **kwargs)
+        return executar
+    return decorar
 
 
 @require_http_methods(["GET", "POST"])
@@ -34,7 +50,10 @@ def lista_filmes(request):
     dados = [dados_do_filme(filme) for filme in filmes]
     return JsonResponse(dados, safe=False)
 
+@limitar(20, 60)
 def cadastrar_filme(request):
+    if not request.user.is_authenticated:
+        return JsonResponse({"erro": "Entre para cadastrar um filme."}, status=401)
     if request.content_type == "multipart/form-data":
         # Os campos de texto vêm em POST e a imagem vem em FILES.
         formulario = FilmeForm(request.POST, request.FILES)
@@ -74,10 +93,11 @@ def detalhe_filme(request, filme_id):
     return JsonResponse(dados_do_filme(filme))
 
 @require_http_methods(["POST"])
+@limitar(6, 300)
 def cadastrar_usuario(request):
     try:
         dados = json.loads(request.body)
-    except ValueError:
+    except (ValueError, RecursionError):
         return JsonResponse({"erro": "Envie um JSON válido."}, status=400)
 
     if not isinstance(dados, dict):
@@ -119,10 +139,11 @@ def cadastrar_usuario(request):
     return JsonResponse({"id": usuario.pk, "nome": usuario.first_name}, status=201)
 
 @require_http_methods(["POST"])
+@limitar(10, 60)
 def entrar_usuario(request):
     try:
         dados = json.loads(request.body)
-    except ValueError:
+    except (ValueError, RecursionError):
         return JsonResponse({"erro": "Envie um JSON válido."}, status=400)
 
     if not isinstance(dados, dict):
@@ -134,7 +155,7 @@ def entrar_usuario(request):
     if not isinstance(email, str) or not email.strip():
         return JsonResponse({"erro": "Informe o e-mail."}, status=400)
 
-    if not isinstance(senha, str) or not senha:
+    if not isinstance(senha, str) or not senha or len(senha) > 256:
         return JsonResponse({"erro": "Informe a senha."}, status=400)
 
     usuario = authenticate(
@@ -150,6 +171,7 @@ def entrar_usuario(request):
     return JsonResponse({"id": usuario.pk, "nome": usuario.first_name})
 
 @require_http_methods(["GET"])
+@never_cache
 def minha_conta(request):
     usuario = request.user
 
@@ -195,7 +217,7 @@ def avaliacoes_filme(request, filme_id):
 
     try:
         dados = json.loads(request.body)
-    except ValueError:
+    except (ValueError, RecursionError):
         return JsonResponse({"erro": "Envie um JSON válido."}, status=400)
 
     nota = dados.get("nota") if isinstance(dados, dict) else None
@@ -212,6 +234,7 @@ def avaliacoes_filme(request, filme_id):
     return JsonResponse({"nota": avaliacao.nota}, status=201 if criada else 200)
 
 @require_http_methods(["GET", "POST"])
+@limitar(30, 60)
 def comentarios_filme(request, filme_id):
     try:
         filme = Filme.objects.get(pk=filme_id)
@@ -225,7 +248,7 @@ def comentarios_filme(request, filme_id):
 
         dados = [
             {
-                "id": comentario.id,
+                "id": comentario.id, "resposta_a": comentario.resposta_a_id,
                 "autor": comentario.usuario.first_name,
                 "texto": comentario.texto,
                 "criado_em": comentario.criado_em,
@@ -239,21 +262,31 @@ def comentarios_filme(request, filme_id):
 
     try:
         dados = json.loads(request.body)
-    except ValueError:
+    except (ValueError, RecursionError):
         return JsonResponse({"erro": "Envie um JSON válido."}, status=400)
 
     texto = dados.get("texto") if isinstance(dados, dict) else None
     if not isinstance(texto, str) or not texto.strip():
         return JsonResponse({"erro": "Escreva um comentário."}, status=400)
 
+    if len(texto.strip()) > 2000:
+        return JsonResponse({"erro": "Limite de 2.000 caracteres."}, status=400)
+    pai = dados.get("resposta_a")
+    if pai is not None:
+        if type(pai) is not int or not 0 < pai < 2**63 or not filme.comentarios.filter(
+            pk=pai, resposta_a=None
+        ).exists():
+            return JsonResponse({"erro": "Conversa inválida para este filme."}, status=400)
+
     # O filme vem da URL e o autor vem da sessão de login.
     comentario = filme.comentarios.create(
         usuario=request.user,
+        resposta_a_id=pai,
         texto=texto.strip(),
     )
 
     return JsonResponse({
-        "id": comentario.id,
+        "id": comentario.id, "resposta_a": comentario.resposta_a_id,
         "autor": request.user.first_name,
         "texto": comentario.texto,
         "criado_em": comentario.criado_em,
