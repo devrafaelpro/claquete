@@ -1,0 +1,272 @@
+[
+  {
+    "titulo": "Interestelar",
+    "ano": 2014,
+    "tipo": "Filme",
+    "genero": "Ficção científica",
+    "sinopse": "Com a Terra cada vez menos habitável, uma equipe de astronautas atravessa um buraco de minhoca em busca de um planeta onde a humanidade possa sobreviver.",
+    "imdb": "https://www.imdb.com/title/tt0816692/",
+    "capa": "tt0816692.jpg"
+  },
+  {
+    "titulo": "Devoradores de Estrelas",
+    "ano": 2026,
+    "tipo": "Filme",
+    "genero": "Ficção científica",
+    "sinopse": "O professor de ciências Ryland Grace acorda numa nave a anos-luz da Terra. Enquanto recupera a memória, ele precisa descobrir por que o Sol está perdendo o brilho.",
+    "imdb": "https://www.imdb.com/title/tt12042730/",
+    "capa": "tt12042730.jpg"
+  },
+  {
+    "titulo": "Clube da Luta",
+    "ano": 1999,
+    "tipo": "Filme",
+    "genero": "Drama",
+    "sinopse": "Um funcionário de escritório que sofre de insônia conhece um fabricante de sabonetes. Juntos, criam um clube de lutas clandestinas que logo foge ao controle dos dois.",
+    "imdb": "https://www.imdb.com/title/tt0137523/",
+    "capa": "tt0137523.jpg"
+  },
+  {
+    "titulo": "Madrugada Muito Louca",
+    "ano": 2004,
+    "tipo": "Filme",
+    "genero": "Comédia",
+    "sinopse": "Harold e Kumar saem de casa decididos a comer hambúrgueres do White Castle. A cada desvio, o lanche parece mais distante e a madrugada fica mais absurda.",
+    "imdb": "https://www.imdb.com/title/tt0366551/",
+    "capa": "tt0366551.jpg"
+  },
+  {
+    "titulo": "Gente Grande",
+    "ano": 2010,
+    "tipo": "Filme",
+    "genero": "Comédia",
+    "sinopse": "A morte do antigo técnico de basquete reúne cinco amigos de escola. Agora com as próprias famílias, eles passam juntos o feriado de 4 de julho.",
+    "imdb": "https://www.imdb.com/title/tt1375670/",
+    "capa": "tt1375670.jpg"
+  },
+  {
+    "titulo": "Fragmentado",
+    "ano": 2016,
+    "tipo": "Filme",
+    "genero": "Suspense",
+    "sinopse": "Três jovens sequestradas por um homem com 23 personalidades tentam encontrar uma saída antes que uma nova identidade assuma o controle.",
+    "imdb": "https://www.imdb.com/title/tt4972582/",
+    "capa": "tt4972582.jpg"
+  },
+  {
+    "titulo": "Homem de Ferro",
+    "ano": 2008,
+    "tipo": "Filme",
+    "genero": "Ação",
+    "sinopse": "Durante o cativeiro no Afeganistão, o engenheiro Tony Stark constrói uma armadura para escapar. De volta para casa, decide aperfeiçoar a invenção e usá-la para combater o crime.",
+    "imdb": "https://www.imdb.com/title/tt0371746/",
+    "capa": "tt0371746.jpg"
+  },
+  {
+    "titulo": "Fome de Poder",
+    "ano": 2016,
+    "tipo": "Filme",
+    "genero": "Drama biográfico",
+    "sinopse": "O vendedor Ray Kroc se encanta com a rapidez do restaurante dos irmãos McDonald. Ao expandir o negócio, sua ambição o coloca em disputa com os próprios fundadores.",
+    "imdb": "https://www.imdb.com/title/tt4276820/",
+    "capa": "tt4276820.jpg"
+  },
+  {
+    "titulo": "A Odisseia",
+    "ano": 2026,
+    "tipo": "Filme",
+    "genero": "Aventura",
+    "sinopse": "Terminada a Guerra de Troia, Odisseu tenta voltar a Ítaca. No caminho, precisa escapar do ciclope Polifemo e resistir ao canto das sereias.",
+    "imdb": "https://www.imdb.com/title/tt33764258/",
+    "capa": "tt33764258.jpg"
+  },
+  {
+    "titulo": "F1: O Filme",
+    "ano": 2025,
+    "tipo": "Filme",
+    "genero": "Esporte",
+    "sinopse": "O veterano Sonny Hayes volta às pistas de Fórmula 1 para correr ao lado de um jovem piloto. Agora, precisa orientar o companheiro com quem também disputa posições.",
+    "imdb": "https://www.imdb.com/title/tt16311594/",
+    "capa": "tt16311594.jpg"
+  },
+  {
+    "titulo": "Breaking Bad",
+    "ano": 2008,
+    "tipo": "Série",
+    "genero": "Drama policial",
+    "sinopse": "Ao descobrir que tem câncer de pulmão, o professor de química Walter White se une a um ex-aluno para produzir e vender metanfetamina e garantir o futuro da família.",
+    "imdb": "https://www.imdb.com/title/tt0903747/",
+    "capa": "tt0903747.jpg"
+  },
+  {
+    "titulo": "Dark",
+    "ano": 2017,
+    "tipo": "Série",
+    "genero": "Mistério",
+    "sinopse": "O desaparecimento de duas crianças numa pequena cidade alemã revela segredos que ligam quatro famílias através de diferentes épocas.",
+    "imdb": "https://www.imdb.com/title/tt5753856/",
+    "capa": "tt5753856.jpg"
+  },
+  {
+    "titulo": "Ruptura",
+    "ano": 2022,
+    "tipo": "Série",
+    "genero": "Ficção científica",
+    "sinopse": "Mark chefia uma equipe cujos integrantes passaram por uma cirurgia para separar as memórias do emprego das lembranças pessoais. Ao sair do escritório, ninguém se recorda do que fez lá dentro.",
+    "imdb": "https://www.imdb.com/title/tt11280740/",
+    "capa": "tt11280740.jpg"
+  },
+  {
+    "titulo": "The Last Kingdom",
+    "ano": 2015,
+    "tipo": "Série",
+    "genero": "Drama histórico",
+    "sinopse": "Criado por vikings, o saxão Uhtred tenta recuperar as terras da família enquanto o rei Alfredo defende seu reino dos invasores nórdicos.",
+    "imdb": "https://www.imdb.com/title/tt4179452/",
+    "capa": "tt4179452.jpg"
+  },
+  {
+    "titulo": "From",
+    "ano": 2022,
+    "tipo": "Série",
+    "genero": "Terror",
+    "sinopse": "Os moradores de uma cidade misteriosa tentam descobrir por que ninguém consegue sair dali. Ao anoitecer, encontrar abrigo se torna questão de sobrevivência.",
+    "imdb": "https://www.imdb.com/title/tt9813792/",
+    "capa": "tt9813792.jpg"
+  },
+  {
+    "titulo": "O Conto da Aia",
+    "ano": 2017,
+    "tipo": "Série",
+    "genero": "Drama",
+    "sinopse": "Na República de Gilead, as poucas mulheres férteis são obrigadas a gerar filhos para a elite. Uma delas, Offred, tenta sobreviver na casa de um comandante.",
+    "imdb": "https://www.imdb.com/title/tt5834204/",
+    "capa": "tt5834204.jpg"
+  },
+  {
+    "titulo": "Prison Break",
+    "ano": 2005,
+    "tipo": "Série",
+    "genero": "Suspense",
+    "sinopse": "Convencido da inocência do irmão condenado à morte, o engenheiro Michael Scofield consegue ser preso na mesma penitenciária. Ele conhece o projeto do lugar e tem um plano de fuga para os dois.",
+    "imdb": "https://www.imdb.com/title/tt0455275/",
+    "capa": "tt0455275.jpg"
+  },
+  {
+    "titulo": "Altered Carbon",
+    "ano": 2018,
+    "tipo": "Série",
+    "genero": "Ficção científica",
+    "sinopse": "Em um futuro em que a consciência pode ser armazenada e transferida, um prisioneiro desperta em outro corpo. Para conquistar a liberdade, terá de solucionar um assassinato.",
+    "imdb": "https://www.imdb.com/title/tt2261227/",
+    "capa": "tt2261227.jpg"
+  },
+  {
+    "titulo": "Supernatural",
+    "ano": 2005,
+    "tipo": "Série",
+    "genero": "Fantasia",
+    "sinopse": "Os irmãos Sam e Dean Winchester seguem o ofício do pai e percorrem as estradas à caça de demônios, monstros e outras criaturas sobrenaturais.",
+    "imdb": "https://www.imdb.com/title/tt0460681/",
+    "capa": "tt0460681.jpg"
+  },
+  {
+    "titulo": "The Mentalist",
+    "ano": 2008,
+    "tipo": "Série",
+    "genero": "Investigação",
+    "sinopse": "Patrick Jane ganha a vida fingindo ter poderes psíquicos. Depois de admitir a fraude, usa seu talento para observar pessoas em investigações policiais, à procura do assassino de sua família.",
+    "imdb": "https://www.imdb.com/title/tt1196946/",
+    "capa": "tt1196946.jpg"
+  },
+  {
+    "titulo": "Solo Leveling",
+    "ano": 2024,
+    "tipo": "Anime",
+    "genero": "Fantasia",
+    "sinopse": "Em um mundo ameaçado por monstros, Sung Jinwoo é conhecido como o mais fraco dos caçadores. A cada batalha, ele ganha força e começa a desafiar essa reputação.",
+    "imdb": "https://www.imdb.com/title/tt21209876/",
+    "capa": "tt21209876.webp"
+  },
+  {
+    "titulo": "That Time I Got Reincarnated as a Slime",
+    "ano": 2018,
+    "tipo": "Anime",
+    "genero": "Fantasia",
+    "sinopse": "Satoru morre aos 37 anos e recebe uma segunda vida em outro mundo. Seu novo corpo é o de um slime, uma pequena criatura gelatinosa.",
+    "imdb": "https://www.imdb.com/title/tt9054364/",
+    "capa": "tt9054364.webp"
+  },
+  {
+    "titulo": "Lord of Mysteries",
+    "ano": 2025,
+    "tipo": "Anime",
+    "genero": "Mistério",
+    "sinopse": "Zhou Mingrui desperta no corpo de Klein Moretti. Para entender o que aconteceu, ele investiga os segredos de um mundo de máquinas a vapor e magia oculta.",
+    "imdb": "https://www.imdb.com/title/tt28618556/",
+    "capa": "tt28618556.jpg"
+  },
+  {
+    "titulo": "Hell’s Paradise",
+    "ano": 2023,
+    "tipo": "Anime",
+    "genero": "Aventura",
+    "sinopse": "O ninja Gabimaru recebe uma chance de escapar da execução. Acompanhado pela carrasca Sagiri, ele parte para uma ilha misteriosa em busca do elixir da vida.",
+    "imdb": "https://www.imdb.com/title/tt13911284/",
+    "capa": "tt13911284.webp"
+  },
+  {
+    "titulo": "One Piece",
+    "ano": 1999,
+    "tipo": "Anime",
+    "genero": "Aventura",
+    "sinopse": "Monkey D. Luffy reúne uma tripulação e parte pelos mares em busca do lendário tesouro One Piece. Seu sonho é se tornar o rei dos piratas.",
+    "imdb": "https://www.imdb.com/title/tt0388629/",
+    "capa": "tt0388629.jpg"
+  },
+  {
+    "titulo": "Attack on Titan",
+    "ano": 2013,
+    "tipo": "Anime",
+    "genero": "Ação",
+    "sinopse": "Quando os titãs destroem sua cidade e matam sua mãe, Eren decide enfrentar os gigantes que levaram a humanidade à beira da extinção.",
+    "imdb": "https://www.imdb.com/title/tt2560140/",
+    "capa": "tt2560140.webp"
+  },
+  {
+    "titulo": "Blue Lock",
+    "ano": 2022,
+    "tipo": "Anime",
+    "genero": "Esporte",
+    "sinopse": "Estudantes de todo o Japão disputam uma vaga em um projeto de futebol com uma ideia controversa. Para formar o melhor atacante do mundo, os treinadores querem estimular o egoísmo em campo.",
+    "imdb": "https://www.imdb.com/title/tt15222080/",
+    "capa": "tt15222080.jpg"
+  },
+  {
+    "titulo": "Haikyuu!!",
+    "ano": 2014,
+    "tipo": "Anime",
+    "genero": "Esporte",
+    "sinopse": "Inspirado por um jogador que viu na televisão, Hinata entra para o time de vôlei do colégio Karasuno. Lá, precisa aprender a jogar ao lado de um antigo rival.",
+    "imdb": "https://www.imdb.com/title/tt3398540/",
+    "capa": "tt3398540.jpg"
+  },
+  {
+    "titulo": "Overlord",
+    "ano": 2015,
+    "tipo": "Anime",
+    "genero": "Fantasia",
+    "sinopse": "Momonga permanece conectado até o encerramento de seu jogo favorito. Quando chega a hora de desligar os servidores, ele continua no mundo virtual e os personagens passam a agir por conta própria.",
+    "imdb": "https://www.imdb.com/title/tt4869896/",
+    "capa": "tt4869896.jpg"
+  },
+  {
+    "titulo": "Hunter x Hunter",
+    "ano": 2011,
+    "tipo": "Anime",
+    "genero": "Aventura",
+    "sinopse": "Gon decide se tornar um Hunter para seguir os passos do pai que desapareceu quando ele era pequeno. Na jornada, faz amigos que o ajudam a enfrentar as provas pelo caminho.",
+    "imdb": "https://www.imdb.com/title/tt2098220/",
+    "capa": "tt2098220.jpg"
+  }
+]
