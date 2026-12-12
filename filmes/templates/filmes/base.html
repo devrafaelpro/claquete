@@ -15,7 +15,11 @@
 {% if user.is_authenticated %}<form action="/auth/logout/" method="post">{% csrf_token %}<button type="button" data-abrir="conta">Minha conta</button> · <button>Sair</button></form>
 {% else %}<button data-abrir="login">Entrar ↗</button>{% endif %}
 </div></header>
-<main class="area">{% block corpo %}{% endblock %}</main>
+<main class="area">
+{% if request.demo_temporaria %}
+<p role="note">Demonstração com dados temporários. Contas, avaliações e comentários podem desaparecer. Use apenas dados de teste.</p>
+{% endif %}
+{% block corpo %}{% endblock %}</main>
 <dialog id="login">
 <button class="fechar" aria-label="Fechar">×</button>
 <h2>Entrar</h2>

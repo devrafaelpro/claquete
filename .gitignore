@@ -11,3 +11,4 @@ demo.sqlite3
 
 .catalogo-instalado
 .venv/
+/staticfiles/

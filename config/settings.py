@@ -24,8 +24,12 @@ import secrets
 from django.core.exceptions import ImproperlyConfigured
 
 # A chave de desenvolvimento é exclusiva desta instalação.
-DEBUG = os.getenv("DJANGO_DEBUG", "1") == "1"
+VERCEL = os.getenv("VERCEL") == "1" or bool(os.getenv("VERCEL_URL"))
+DEBUG = not VERCEL and os.getenv("DJANGO_DEBUG", "1") == "1"
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
+if VERCEL and not SECRET_KEY:
+    # A demonstração tem banco e sessões descartáveis por instância.
+    SECRET_KEY = secrets.token_urlsafe(64)
 if not SECRET_KEY:
     if not DEBUG:
         raise ImproperlyConfigured("Defina DJANGO_SECRET_KEY em produção.")
@@ -35,7 +39,15 @@ if not SECRET_KEY:
             arquivo.write(secrets.token_urlsafe(64))
     SECRET_KEY = chave.read_text(encoding="utf8").strip()
 
-ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost,[::1]").split(",")
+ALLOWED_HOSTS = [host.strip() for host in os.getenv(
+    "DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost,[::1]"
+).split(",") if host.strip()]
+if VERCEL:
+    ALLOWED_HOSTS.append("claquete-blue.vercel.app")
+    for variable in ("VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL", "VERCEL_BRANCH_URL"):
+        if domain := os.getenv(variable):
+            ALLOWED_HOSTS.append(domain)
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_HTTPONLY = True
@@ -129,7 +141,8 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 # Email
@@ -144,3 +157,12 @@ MAILERS = {
 MEDIA_ROOT = BASE_DIR / ("media_demo" if os.getenv("CLAQUETE_DEMO") == "1" else "media")
 
 MEDIA_URL = "/media/"
+
+if VERCEL:
+    from tempfile import mkdtemp
+
+    # Não gravar no código implantado nem reutilizar um banco de outro deploy.
+    TEMP_ROOT = Path(mkdtemp(prefix="claquete-"))
+    DATABASES["default"]["NAME"] = TEMP_ROOT / "demo.sqlite3"
+    MEDIA_ROOT = TEMP_ROOT / "media"
+    MIDDLEWARE.insert(1, "config.vercel.preparar_demo")

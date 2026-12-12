@@ -19,3 +19,12 @@ urlpatterns = [
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+if settings.VERCEL:
+    from django.urls import re_path
+    from .vercel import capa
+
+    urlpatterns.append(re_path(
+        r"^media/capas/(?P<nome>(?:claquete/)?[\w-]+\.(?:jpe?g|webp|png))$",
+        capa,
+    ))
